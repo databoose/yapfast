@@ -206,14 +206,11 @@ opt-level = 3
 [profile.dev.package.rustfft]
 opt-level = 3
 
-# Thin LTO with one codegen unit per crate. On one source, on Linux, it took
-# the stripped binary from 131.0 MiB to 115.9 (zstd 43.6 to 42.7) and the
-# cold build from 5 min 39 s to 11 min 19 s. Thin LTO with the default 16
-# units had made the binary bigger. No panic = "abort": the catch_unwind
-# guards around theme fonts and sounds need unwinding.
+
 [profile.release]
-codegen-units = 1
+codegen-units = 32
 lto = "thin"
+incremental = true
 strip = true
 
 # Optimized like release, with symbols and incremental builds: for
